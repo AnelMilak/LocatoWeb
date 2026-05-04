@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-orange: #FF6B00;
+  --color-brand-orange-dark: #cc5500;
+  --color-brand-navy: #13151A;
+  --color-brand-navy-light: #1C1F26;
+  --color-brand-gold: #F59E0B;
+  --color-brand-card: #181A20;
+  --color-brand-border: #2A2D35;
+  --color-brand-glass: rgba(255, 255, 255, 0.05);
+  --color-brand-glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  background-color: var(--color-brand-navy);
+  color: white;
+}
