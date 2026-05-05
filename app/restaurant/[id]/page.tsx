@@ -1,7 +1,7 @@
 import { getRestaurantById } from '@/lib/data';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Star, MapPin, Clock, Info, ChevronLeft, Heart, Share } from 'lucide-react';
+import { Star, MapPin, Clock, Info, ChevronLeft, Heart, Share, CalendarCheck, Phone, Globe, ExternalLink, Navigation, Banknote } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
@@ -82,9 +82,19 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
                <span className="px-3 py-1 rounded-full bg-brand-orange/20 text-brand-orange text-sm font-bold uppercase tracking-wider">
                  {restaurant.category}
                </span>
-               <span className="px-3 py-1 rounded-full bg-brand-card border border-brand-border text-white text-sm font-medium">
-                 {restaurant.priceRange}
+               <span className={`px-3 py-1 rounded-full text-sm font-bold ${
+                 restaurant.isOpen 
+                   ? 'bg-emerald-500/20 text-emerald-400' 
+                   : 'bg-red-500/20 text-red-400'
+               }`}>
+                 {restaurant.isOpen ? '● Otvoreno' : '● Zatvoreno'}
                </span>
+               {restaurant.distance && (
+                 <span className="px-3 py-1 rounded-full bg-brand-card border border-brand-border text-white/70 text-sm font-medium flex items-center gap-1.5">
+                   <Navigation size={12} />
+                   {restaurant.distance}
+                 </span>
+               )}
             </div>
             
             <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">{restaurant.name}</h1>
@@ -99,12 +109,68 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
                 <MapPin size={20} className="text-brand-orange" />
                 <span>{restaurant.address}</span>
               </div>
+              <div className="flex items-center gap-2">
+                <Banknote size={20} className="text-emerald-400" />
+                <span>{restaurant.priceRange}</span>
+              </div>
             </div>
 
             <h3 className="text-2xl font-bold text-white mb-4">O restoranu</h3>
             <p className="text-white/70 text-lg leading-relaxed mb-8">
               {restaurant.description}
             </p>
+
+            {/* Info section with real database fields */}
+            <h3 className="text-2xl font-bold text-white mb-4">Informacije</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+              {restaurant.openingHours && (
+                <div className="flex items-start gap-4 p-4 bg-brand-card border border-brand-border rounded-2xl">
+                  <div className="w-10 h-10 rounded-xl bg-brand-orange/15 flex items-center justify-center shrink-0">
+                    <Clock size={20} className="text-brand-orange" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-white/40 uppercase tracking-wider font-semibold mb-1">Radno vrijeme</p>
+                    <p className="text-white font-medium">{restaurant.openingHours}</p>
+                  </div>
+                </div>
+              )}
+
+              {restaurant.contactNumber && (
+                <a href={`tel:${restaurant.contactNumber}`} className="flex items-start gap-4 p-4 bg-brand-card border border-brand-border rounded-2xl hover:border-brand-orange/50 transition-colors group/info">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/15 flex items-center justify-center shrink-0">
+                    <Phone size={20} className="text-emerald-400" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-white/40 uppercase tracking-wider font-semibold mb-1">Telefon</p>
+                    <p className="text-white font-medium group-hover/info:text-brand-orange transition-colors">{restaurant.contactNumber}</p>
+                  </div>
+                </a>
+              )}
+
+              {restaurant.websiteUrl && (
+                <a href={restaurant.websiteUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-4 p-4 bg-brand-card border border-brand-border rounded-2xl hover:border-brand-orange/50 transition-colors group/info">
+                  <div className="w-10 h-10 rounded-xl bg-blue-500/15 flex items-center justify-center shrink-0">
+                    <Globe size={20} className="text-blue-400" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs text-white/40 uppercase tracking-wider font-semibold mb-1">Web stranica</p>
+                    <p className="text-white font-medium group-hover/info:text-brand-orange transition-colors truncate">{restaurant.websiteUrl.replace(/^https?:\/\//, '')}</p>
+                  </div>
+                </a>
+              )}
+
+              {restaurant.googleMapsUri && (
+                <a href={restaurant.googleMapsUri} target="_blank" rel="noopener noreferrer" className="flex items-start gap-4 p-4 bg-brand-card border border-brand-border rounded-2xl hover:border-brand-orange/50 transition-colors group/info">
+                  <div className="w-10 h-10 rounded-xl bg-amber-500/15 flex items-center justify-center shrink-0">
+                    <ExternalLink size={20} className="text-amber-400" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-white/40 uppercase tracking-wider font-semibold mb-1">Google Maps</p>
+                    <p className="text-white font-medium group-hover/info:text-brand-orange transition-colors">Otvori na mapi →</p>
+                  </div>
+                </a>
+              )}
+            </div>
 
             <h3 className="text-2xl font-bold text-white mb-4">Sadržaji</h3>
             <div className="flex flex-wrap gap-3 mb-8">
@@ -158,6 +224,3 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
     </main>
   );
 }
-
-// Ensure the Lucide icon used is imported properly
-import { CalendarCheck } from 'lucide-react';

@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'motion/react';
-import { Star, Heart } from 'lucide-react';
+import { Star, Heart, MapPin, Banknote } from 'lucide-react';
 import { Restaurant } from '@/lib/data';
 
 interface Props {
@@ -28,11 +28,21 @@ export default function RestaurantCard({ restaurant, index }: Props) {
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             referrerPolicy="no-referrer"
           />
-          {restaurant.trending && (
-            <div className="absolute top-4 left-4 bg-brand-orange text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wide shadow-md">
-              Najpopularnije danas
+          {/* Top badges row */}
+          <div className="absolute top-4 left-4 flex items-center gap-2">
+            {restaurant.trending && (
+              <div className="bg-brand-orange text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wide shadow-md">
+                🔥 Popularno
+              </div>
+            )}
+            <div className={`text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wide shadow-md ${
+              restaurant.isOpen 
+                ? 'bg-emerald-500/90 text-white' 
+                : 'bg-red-500/90 text-white'
+            }`}>
+              {restaurant.isOpen ? 'Otvoreno' : 'Zatvoreno'}
             </div>
-          )}
+          </div>
           <button 
             className="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white hover:bg-black/60 transition-colors z-10"
             onClick={(e) => {
@@ -45,16 +55,37 @@ export default function RestaurantCard({ restaurant, index }: Props) {
         </div>
         
         <div className="flex flex-col gap-1 p-4 flex-1">
+          {/* Category pill */}
+          <div className="flex items-center justify-between mb-1">
+            <span className="text-[11px] font-bold text-brand-orange uppercase tracking-wider">
+              {restaurant.category}
+            </span>
+            <div className="flex items-center gap-1 text-[11px] text-white/40 font-bold">
+               <Banknote size={12} />
+               {restaurant.priceRange}
+            </div>
+          </div>
+
           <h3 className="text-lg font-bold tracking-tight text-white group-hover:text-brand-orange transition-colors duration-300">
             {restaurant.name}
           </h3>
           <p className="text-sm text-white/50 line-clamp-2 mt-1">
             {restaurant.description}
           </p>
-          <div className="flex items-center gap-1.5 mt-auto pt-4">
-            <Star size={14} className="fill-brand-gold text-brand-gold" />
-            <span className="text-sm font-semibold text-brand-gold">{restaurant.rating}</span>
-            <span className="text-sm text-white/50">/10 preporuka</span>
+
+          {/* Bottom info row */}
+          <div className="flex items-center justify-between mt-auto pt-4">
+            <div className="flex items-center gap-1.5">
+              <Star size={14} className="fill-brand-gold text-brand-gold" />
+              <span className="text-sm font-semibold text-brand-gold">{restaurant.rating}</span>
+              <span className="text-xs text-white/40">({restaurant.reviewsCount})</span>
+            </div>
+            {restaurant.distance && (
+              <div className="flex items-center gap-1 text-white/40">
+                <MapPin size={12} />
+                <span className="text-xs">{restaurant.distance}</span>
+              </div>
+            )}
           </div>
         </div>
       </Link>
